@@ -8,7 +8,7 @@ graph satisfies the invariant. CI runs it as a Bazel test; any
 non-empty row triggers a failure.
 
 It's the rules_rdf analog of the production `GateZeroRows.java`
-pattern in the Aion RFC repo's `kg/java/`. v0.1 wires the rule
+pattern in the Gnomon RFC repo's `kg/java/`. v0.1 wires the rule
 through `sparql_engine_toolchain_type`; the actual SPARQL
 execution comes from whichever concrete toolchain the consumer
 registered (rules_jena, a future rules_rdflib, etc.).
