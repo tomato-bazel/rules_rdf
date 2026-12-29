@@ -18,11 +18,13 @@ Concrete plugins (rules_jena, rules_rdflib, …) register via:
     )
 """
 
-load(":providers.bzl",
-     "RdfReasonerToolchainInfo",
-     "RdfSerializerToolchainInfo",
-     "RdfValidatorToolchainInfo",
-     "SparqlEngineToolchainInfo")
+load(
+    ":providers.bzl",
+    "RdfReasonerToolchainInfo",
+    "RdfSerializerToolchainInfo",
+    "RdfValidatorToolchainInfo",
+    "SparqlEngineToolchainInfo",
+)
 
 _BINARY_ATTRS = {
     "binary": attr.label(

@@ -23,9 +23,9 @@ bazel_dep(name = "rules_python", version = "1.7.0")
 
 # Dev-only: only used by docs/BUILD.bazel + examples.
 bazel_dep(name = "rules_shell", version = "0.6.1", dev_dependency = True)
-bazel_dep(name = "stardoc", version = "0.7.2", dev_dependency = True)
+bazel_dep(name = "rules_readme", version = "0.0.5", dev_dependency = True)
+
 # Used by docs/BUILD.bazel for the stardoc → markdown commit-back.
-bazel_dep(name = "rules_jsonschema", version = "0.2.0", dev_dependency = True)
 
 # Examples register no-op plugins for every rules_rdf toolchain
 # type. Lets the smoke tests exercise the contract pipeline end-to-end
@@ -45,4 +45,7 @@ python = use_extension(
     "python",
     dev_dependency = True,
 )
-python.toolchain(python_version = "3.12", is_default = True)
+python.toolchain(
+    is_default = True,
+    python_version = "3.12",
+)

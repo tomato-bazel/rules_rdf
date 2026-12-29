@@ -1,3 +1,4 @@
+<!-- Generated from //docs:README.md.tmpl. Edit that file, then: bazel run //docs:module_readme.write -->
 # rules_rdf
 
 Bazel rules for RDF. Defines abstract toolchain types for the four
@@ -172,7 +173,7 @@ authoritative spec (currently v0.1 draft).
 
 ## Concrete implementations
 
-- **[fastverk/rules_jena](https://github.com/fastverk/rules_jena)** —
+- **[fastverk/rules_jena](https://github.com/tomato-bazel/rules_jena)** —
   Apache Jena backend. Ships plugins for all four toolchain types
   (`jena_sparql`, `jena_shacl`, `jena_riot`, `jena_reasoner`) and a
   Maven-pinned `JENA_DEPS` set so consumers don't re-declare it.
@@ -183,17 +184,17 @@ implementations here are welcome.
 
 ## Install
 
-`.bazelrc`:
+Add the registry to `.bazelrc`. Bazel asks registries in order, so keep it first:
 
 ```
-common --registry=https://registry.fastverk.com/
+common --registry=https://registry.tbzl.dev/
 common --registry=https://bcr.bazel.build/
 ```
 
-`MODULE.bazel`:
+Then in `MODULE.bazel`:
 
-```python
-bazel_dep(name = "rules_rdf", version = "0.2.0")
+```starlark
+bazel_dep(name = "rules_rdf", version = "0.4.0")
 ```
 
 No toolchains are registered by default — pull in a concrete
@@ -207,3 +208,14 @@ your `MODULE.bazel`.
 ## License
 
 MIT.
+
+## API reference
+
+- [`providers.md`](docs/providers.md): `RdfDatasetInfo`, `RdfReasonerToolchainInfo`, `RdfSerializerToolchainInfo`, `RdfValidatorToolchainInfo`, `SparqlEngineToolchainInfo`
+- [`toolchains.md`](docs/toolchains.md): `rdf_reasoner_toolchain`, `rdf_serializer_toolchain`, `rdf_validator_toolchain`, `sparql_engine_toolchain`
+- [`dataset.md`](docs/dataset.md): `rdf_dataset`
+- [`contract_test.md`](docs/contract_test.md): `rdf_plugin_contract_test`
+- [`sparql.md`](docs/sparql.md): `sparql_query`, `sparql_query_smoke_test`, `sparql_query_test`
+- [`validate.md`](docs/validate.md): `rdf_validate_test`
+- [`reason.md`](docs/reason.md): `rdf_reason`
+- [`transform.md`](docs/transform.md): `rdf_transform`

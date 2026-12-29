@@ -24,6 +24,7 @@ RdfNamespaceInfo = provider(
 def _rdf_namespace_aspect_impl(target, ctx):
     if RdfDatasetInfo not in target:
         return []
+
     # The node's own files — read from the provider, not a rule attr, so
     # this works for any RdfDatasetInfo producer (rdf_dataset's `srcs`,
     # but also rdf_transform / rdf_reason outputs reached through `deps`).

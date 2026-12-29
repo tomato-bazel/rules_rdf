@@ -45,6 +45,7 @@ def _rdf_transform_impl(ctx):
     serializer_info = ctx.toolchains[_SERIALIZER].rdf_serializer_info
     serializer = serializer_info.binary
     dataset_info = ctx.attr.dataset[RdfDatasetInfo]
+
     # Convert the whole linked-graph closure (own files + deps).
     dataset_files = sorted(
         dataset_info.transitive_files.to_list(),

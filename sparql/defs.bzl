@@ -25,8 +25,8 @@ sparql_query_test(
 ```
 """
 
-load("//rdf:providers.bzl", "RdfDatasetInfo")
 load("//rdf:merge.bzl", "SERIALIZER_TOOLCHAIN", "merged_dataset_input")
+load("//rdf:providers.bzl", "RdfDatasetInfo")
 
 _SPARQL_ENGINE = "@rules_rdf//rdf:sparql_engine_toolchain_type"
 
@@ -48,6 +48,7 @@ def _sparql_query_test_impl(ctx):
     engine_info = ctx.toolchains[_SPARQL_ENGINE].sparql_engine_info
     engine = engine_info.binary
     dataset_info = ctx.attr.dataset[RdfDatasetInfo]
+
     # Query the full linked-graph closure (own files + deps), merged
     # blank-node-safely via the serializer toolchain (not byte-concat).
     concat_input, dataset_runfiles = merged_dataset_input(
@@ -228,6 +229,7 @@ def _sparql_query_impl(ctx):
     engine_info = ctx.toolchains[_SPARQL_ENGINE].sparql_engine_info
     engine = engine_info.binary
     dataset_info = ctx.attr.dataset[RdfDatasetInfo]
+
     # Query the full linked-graph closure (own files + deps), merged
     # blank-node-safely via the serializer toolchain (not byte-concat).
     merged, _merged_runfiles = merged_dataset_input(
@@ -267,6 +269,7 @@ def _sparql_query_impl(ctx):
     )
 
     providers = [DefaultInfo(files = depset([out]))]
+
     # CONSTRUCT/DESCRIBE results are themselves a graph — expose an
     # rdf_dataset so the result chains into rdf_reason / sparql_query.
     if is_graph:
