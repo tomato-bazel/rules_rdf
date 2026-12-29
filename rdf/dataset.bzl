@@ -39,6 +39,7 @@ RDF_FORMATS = [
 
 def _rdf_dataset_impl(ctx):
     own = depset(ctx.files.srcs)
+
     # Transitive closure: own files + every dep's closure. Models a
     # grounding ontology's linked vocabularies / module graph (e.g.
     # schema.org core → pending/auto/bib modules → SKOS, DC). Consumers
@@ -59,10 +60,16 @@ rdf_dataset = rule(
     attrs = {
         "srcs": attr.label_list(
             allow_files = [
-                ".ttl", ".nt", ".nq", ".trig", ".jsonld",
-                ".rdf", ".xml",
+                ".ttl",
+                ".nt",
+                ".nq",
+                ".trig",
+                ".jsonld",
+                ".rdf",
+                ".xml",
                 ".rt",  # Apache Jena RDF Thrift binary
-                ".rpb", ".bin",  # Apache Jena RDF Protobuf binary
+                ".rpb",
+                ".bin",  # Apache Jena RDF Protobuf binary
             ],
             mandatory = True,
             doc = "RDF source files. Concatenated in lexicographic " +

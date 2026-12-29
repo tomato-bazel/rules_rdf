@@ -25,8 +25,8 @@ room for it via the `--shapes-language` arg, but for v0.1 the
 shapes file is assumed Turtle-encoded SHACL).
 """
 
-load("//rdf:providers.bzl", "RdfDatasetInfo")
 load("//rdf:merge.bzl", "SERIALIZER_TOOLCHAIN", "merged_dataset_input")
+load("//rdf:providers.bzl", "RdfDatasetInfo")
 
 _VALIDATOR = "@rules_rdf//rdf:rdf_validator_toolchain_type"
 
@@ -34,6 +34,7 @@ def _rdf_validate_test_impl(ctx):
     validator_info = ctx.toolchains[_VALIDATOR].rdf_validator_info
     validator = validator_info.binary
     dataset_info = ctx.attr.dataset[RdfDatasetInfo]
+
     # Validate the full linked-graph closure (own files + deps), merged
     # blank-node-safely via the serializer toolchain (not byte-concat).
     concat_input, dataset_runfiles = merged_dataset_input(

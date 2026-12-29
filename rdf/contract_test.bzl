@@ -68,6 +68,7 @@ exec "$DRIVER" \\
         ctx.executable._driver,
         ctx.executable.plugin,
     ])
+
     # Merge both transitive runfile bundles. py_binary plugins +
     # the py_binary driver both stage stage2 bootstrap files that
     # only resolve when their full default_runfiles is in scope.

@@ -35,8 +35,8 @@ supported; the abstract layer only validates that `profile =
 "custom"` is paired with `rules` and vice versa.
 """
 
-load("//rdf:providers.bzl", "RdfDatasetInfo")
 load("//rdf:merge.bzl", "SERIALIZER_TOOLCHAIN", "merged_dataset_input")
+load("//rdf:providers.bzl", "RdfDatasetInfo")
 
 _REASONER = "@rules_rdf//rdf:rdf_reasoner_toolchain_type"
 
@@ -55,6 +55,7 @@ def _rdf_reason_impl(ctx):
     reasoner_info = ctx.toolchains[_REASONER].rdf_reasoner_info
     reasoner = reasoner_info.binary
     dataset_info = ctx.attr.base[RdfDatasetInfo]
+
     # Reason over the whole closure (own files + linked vocabularies) so
     # cross-ontology subclass/subproperty chains resolve — e.g. a
     # schema.org type's superclass that lives in an imported module.

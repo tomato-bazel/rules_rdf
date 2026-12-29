@@ -1,6 +1,6 @@
-load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
 load("@rules_rdf//rdf:contract_test.bzl", "rdf_plugin_contract_test")
 load("@rules_rdf//rdf:dataset.bzl", "rdf_dataset")
+load("@rules_rdf//rdf:namespace.bzl", "rdf_namespace_manifest")
 load(
     "@rules_rdf//rdf:toolchains.bzl",
     "rdf_reasoner_toolchain",
@@ -8,11 +8,11 @@ load(
     "rdf_validator_toolchain",
     "sparql_engine_toolchain",
 )
-load("@rules_rdf//rdf:namespace.bzl", "rdf_namespace_manifest")
 load("@rules_rdf//reason:defs.bzl", "rdf_reason")
 load("@rules_rdf//sparql:defs.bzl", "sparql_query", "sparql_query_test")
 load("@rules_rdf//transform:defs.bzl", "rdf_transform")
 load("@rules_rdf//validate:defs.bzl", "rdf_validate_test")
+load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -21,15 +21,45 @@ package(default_visibility = ["//visibility:public"])
 # action runfiles trees. Real implementations (rules_jena's jena_*)
 # replace these for production.
 
-sh_binary(name = "no_op_sparql", srcs = ["no_op_sparql.sh"])
-sh_binary(name = "no_op_validator", srcs = ["no_op_validator.sh"])
-sh_binary(name = "no_op_serializer", srcs = ["no_op_serializer.sh"])
-sh_binary(name = "no_op_reasoner", srcs = ["no_op_reasoner.sh"])
+sh_binary(
+    name = "no_op_sparql",
+    srcs = ["no_op_sparql.sh"],
+)
 
-sparql_engine_toolchain(name = "no_op_sparql_toolchain", binary = ":no_op_sparql")
-rdf_validator_toolchain(name = "no_op_validator_toolchain", binary = ":no_op_validator")
-rdf_serializer_toolchain(name = "no_op_serializer_toolchain", binary = ":no_op_serializer")
-rdf_reasoner_toolchain(name = "no_op_reasoner_toolchain", binary = ":no_op_reasoner")
+sh_binary(
+    name = "no_op_validator",
+    srcs = ["no_op_validator.sh"],
+)
+
+sh_binary(
+    name = "no_op_serializer",
+    srcs = ["no_op_serializer.sh"],
+)
+
+sh_binary(
+    name = "no_op_reasoner",
+    srcs = ["no_op_reasoner.sh"],
+)
+
+sparql_engine_toolchain(
+    name = "no_op_sparql_toolchain",
+    binary = ":no_op_sparql",
+)
+
+rdf_validator_toolchain(
+    name = "no_op_validator_toolchain",
+    binary = ":no_op_validator",
+)
+
+rdf_serializer_toolchain(
+    name = "no_op_serializer_toolchain",
+    binary = ":no_op_serializer",
+)
+
+rdf_reasoner_toolchain(
+    name = "no_op_reasoner_toolchain",
+    binary = ":no_op_reasoner",
+)
 
 toolchain(
     name = "no_op_sparql_toolchain_def",
